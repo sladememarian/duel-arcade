@@ -140,6 +140,7 @@ single edge sample during round 2; event-loop health stayed at its normal 10 ms 
 | 60 simultaneous logins, 1 vCPU / 4 GiB | 60/60, p50 2.31 s, p95 3.50 s |
 | 50 disconnect/reconnect cycles, 2 vCPU / 8 GiB | 50/50, p95 2.79 s |
 | One-player TTT matchmaking | Fell back to PvE in 32.6 s |
+| Two-player TTT restart mid-game | Disconnect in 2.76 s; health back in 0.57 s; new room + move passed |
 
 The login burst produced no 429s or failures. The 2-3.5 s public login latency is dominated by
 scrypt on a 1-2 vCPU host plus edge/TLS; it is a burst UX limit, not an authentication failure.
@@ -195,6 +196,24 @@ observed. The same endpoints returned in ~120-170 ms via native Node `fetch`, an
 ~2.5-4.5 ms p95. The gap points at the public edge/TLS path and possibly boxd bot protection, not at
 Node or Mongo. Do not use k6's public p95 to size the app without resolving this. The 20-login k6
 row predates the new rate limits; a native 60-login burst is reported in section 4.
+
+### Edge latency probe (2026-11-28)
+
+A direct probe isolated the public-edge cost from the Node process:
+
+| Probe | Result |
+|---|---|
+| VM-local `curl http://127.0.0.1:3000/healthz` | TTFB **1.5 ms** |
+| Fresh `curl`/Schannel TLS, 10 runs | TLS **1.04-1.84 s**, TTFB **1.56-2.45 s** |
+| Same `curl` process, second request | TTFB **523 ms** (TLS reuse) |
+| Node HTTP/2 `connect`, 3 fresh sessions | connect **248-303 ms**, TTFB **520-584 ms** |
+| Node `fetch` keep-alive, 8 requests | first **811 ms**, then **124-135 ms** |
+
+The app answers in ~1.5 ms locally. The public path adds hundreds of milliseconds even on a reused
+HTTP/2 connection, and a fresh Schannel TLS handshake costs 1-2 s. The first-request penalty varies
+by client TLS fingerprint, which is consistent with boxd bot protection. This is an edge/proxy
+issue, not Node or Mongo; fixing it requires a reverse-proxy/CDN or boxd edge change, not an app
+optimisation.
 
 ## 7. SQLite vs MongoDB
 
@@ -324,7 +343,7 @@ Relevant local artifacts:
 - `load-result-60-postfix.json`, `load-result-60-4gb.json`, `load-result-100-4gb.json`
 - `load-result-200-4gb.json`, `load-result-200b-4gb.json`
 - `scenario-login-60.json`, `scenario-login-60-4gb.json`, `scenario-reconnect-50.json`,
-  `scenario-botfill.json`
+  `scenario-botfill.json`, `scenario-restart.json`
 - `soak-postfix-1.json` through `soak-postfix-8.json`
 - `metrics-10.log`, `metrics-30.log`, `metrics-60.log`, `metrics-100.log`, `metrics-200.log`
 - `metrics-soak.log`, `metrics-game-soak.log`
@@ -338,7 +357,7 @@ credentials or generated artifacts.
 
 ## 11. Cleanup state
 
-- Post-fix test accounts removed: **200 users, 370 sessions, 1,190 point events, 770 bets**.
+- Post-fix test accounts removed: **202 users, 372 sessions, 1,192 point events, 770 bets**.
   This covers every seeded account from the 60/100/200 runs; the cleanup deleted only those IDs.
 - The VM was restored to **2 vCPU / 8 GiB** after the 4 GiB matrix.
 - Active real users were not modified: `amirpouyan` 279, `amirpouyan2` 81, `sajad` 0.
