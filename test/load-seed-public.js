@@ -20,6 +20,7 @@ const auth = require('/app/auth.js');
 const db = require('/app/db.js');
 
 const MODE = process.argv[2] || 'seed';
+const SEED_POINTS = Math.max(200, parseInt(process.env.SEED_POINTS, 10) || 200);
 
 async function clean(file) {
   const users = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -51,7 +52,7 @@ async function seed(count, outfile) {
   for (let i = 0; i < count; i++) {
     const username = `load_${runId}_${String(i).padStart(2, '0')}`;
     const user = await db.createUser({ username, usernameLower: username.toLowerCase(), salt, hash });
-    await db.addPoints(user._id, 200, { game: 'loadseed', mode: 'seed', points: 200 });
+    await db.addPoints(user._id, SEED_POINTS, { game: 'loadseed', mode: 'seed', points: SEED_POINTS });
     const token = auth.newSessionToken();
     await db.createSession({
       userId: user._id,
@@ -65,7 +66,7 @@ async function seed(count, outfile) {
       usernameLower: username.toLowerCase(),
       id: user._id,
       cookie: `${auth.COOKIE_NAME}=${token}`,
-      points: 200,
+      points: SEED_POINTS,
     });
   }
 
