@@ -155,6 +155,14 @@ a { color: var(--accent); }
 .screen { display: none; }
 .screen.active { display: block; }
 
+/* Board coordinates are authored left-to-right; keep them stable in RTL. */
+.bar-board,
+.ttt-board,
+.c4-board,
+.rv-board,
+.g2048-board,
+.memory-board { direction: ltr; }
+
 /* ---------------- controls ---------------- */
 .btn {
   font-family: var(--sans);
@@ -201,7 +209,7 @@ a { color: var(--accent); }
   color: var(--muted);
   cursor: pointer;
 }
-.back::before { content: "\2190"; margin-right: 0.45em; }
+.back::before { content: "\2190"; margin-inline-end: 0.45em; }
 .back:hover { color: var(--accent); }
 
 .link-btn {
@@ -250,12 +258,12 @@ a { color: var(--accent); }
   letter-spacing: 0.04em;
   padding: 0.5rem 0.9rem;
   border: none;
-  border-right: 1px solid var(--line);
+  border-inline-end: 1px solid var(--line);
   background: transparent;
   color: var(--ink-soft);
   cursor: pointer;
 }
-.seg-btn:last-child { border-right: none; }
+.seg-btn:last-child { border-inline-end: none; }
 .seg-btn.is-active { background: var(--ink); color: var(--paper); }
 .seg-btn:hover:not(.is-active) { background: var(--paper-2); }
 
@@ -405,13 +413,14 @@ a { color: var(--accent); }
 .auth-form { margin-bottom: 0.5rem; }
 .auth-form .btn { margin-top: 0.4rem; }
 
-.auth-aside { border-left: 1px solid var(--line); padding-left: clamp(1.5rem, 4vw, 3rem); }
+.auth-aside { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(1.5rem, 4vw, 3rem); }
 .aside-board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
   width: 190px;
-  margin: 0 0 1.8rem auto;
+  margin-block: 0 1.8rem;
+  margin-inline-start: auto;
 }
 .aside-cell { aspect-ratio: 1; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--card); }
 .aside-cell.is-ink { background: var(--ink); border-color: var(--ink); }
@@ -444,7 +453,7 @@ a { color: var(--accent); }
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   padding: 1rem 1.2rem;
-  text-align: right;
+  text-align: end;
 }
 .wallet-card strong {
   display: block;
@@ -463,7 +472,7 @@ a { color: var(--accent); }
   position: relative;
   display: flex;
   flex-direction: column;
-  text-align: left;
+  text-align: start;
   padding: 1.25rem 1.25rem 1.1rem;
   min-height: 13.5rem;
   background: var(--card);
@@ -480,7 +489,7 @@ a { color: var(--accent); }
 .game-num {
   position: absolute;
   top: 1.15rem;
-  right: 1.2rem;
+  inset-inline-end: 1.2rem;
   font-family: var(--mono);
   font-size: 0.72rem;
   color: var(--line-strong);
@@ -539,7 +548,7 @@ a { color: var(--accent); }
 .rank-pos { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
 .rank-name { font-weight: 600; font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rank-wins { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
-.rank-points { font-family: var(--mono); font-size: 0.82rem; text-align: right; font-variant-numeric: tabular-nums; }
+.rank-points { font-family: var(--mono); font-size: 0.82rem; text-align: end; font-variant-numeric: tabular-nums; }
 
 /* ---------------- mode ---------------- */
 .mode-head { margin-bottom: 1.8rem; }
@@ -549,7 +558,7 @@ a { color: var(--accent); }
   align-items: flex-start;
   gap: 0.9rem;
   padding: 1.1rem 1.2rem;
-  text-align: left;
+  text-align: start;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
@@ -591,7 +600,7 @@ a { color: var(--accent); }
   padding: 0.7rem 1rem;
   background: var(--card);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
+  border-inline-start: 3px solid var(--accent);
   border-radius: var(--r-sm);
   font-size: 0.88rem;
 }
@@ -819,7 +828,7 @@ a { color: var(--accent); }
 }
 .voted-dot {
   position: absolute;
-  right: -2px;
+  inset-inline-end: -2px;
   bottom: -2px;
   width: 13px;
   height: 13px;
@@ -907,7 +916,7 @@ a { color: var(--accent); }
   align-items: center;
   gap: 0.7rem;
   padding: 0.9rem 1rem;
-  text-align: left;
+  text-align: start;
   background: var(--card);
   border: 1px solid var(--line);
   border-top-width: 3px;
@@ -957,7 +966,7 @@ a { color: var(--accent); }
 .ts-rank, .ps-rank { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); }
 .ts-name, .ps-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ts-name small, .ps-name small { color: var(--muted); font-family: var(--mono); font-size: 0.64rem; }
-.ts-score, .ps-score { font-family: var(--mono); font-size: 0.85rem; text-align: right; font-variant-numeric: tabular-nums; }
+.ts-score, .ps-score { font-family: var(--mono); font-size: 0.85rem; text-align: end; font-variant-numeric: tabular-nums; }
 .ts-delta, .ps-delta { font-family: var(--mono); font-size: 0.72rem; color: var(--green); }
 .ts-lock, .ps-lock { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 0.25rem; }
 
@@ -1085,7 +1094,7 @@ a { color: var(--accent); }
   font-size: 0.8rem;
 }
 .derby-phase { letter-spacing: 0.08em; text-transform: uppercase; }
-.derby-timer { margin-left: auto; font-variant-numeric: tabular-nums; }
+.derby-timer { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
 .derby-statusbar .meta { color: #c9c3b6; }
 
 .derby-lanes { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.4rem; }
@@ -1097,29 +1106,29 @@ a { color: var(--accent); }
   padding: 0.9rem 1rem;
   background: var(--card);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--line-strong);
+  border-inline-start: 4px solid var(--line-strong);
   border-radius: var(--r-md);
   cursor: pointer;
   color: var(--ink);
-  text-align: left;
+  text-align: start;
 }
 .horse-lane:hover { border-color: var(--ink); }
 .horse-lane.selected { box-shadow: inset 0 0 0 2px var(--ink); }
-.horse-lane.is-winner { border-left-color: var(--green); background: var(--green-soft); }
-.horse-lane.tone-ink { border-left-color: var(--ink); }
-.horse-lane.tone-red { border-left-color: var(--accent); }
-.horse-lane.tone-green { border-left-color: var(--green); }
-.horse-lane.tone-gold { border-left-color: var(--gold); }
+.horse-lane.is-winner { border-inline-start-color: var(--green); background: var(--green-soft); }
+.horse-lane.tone-ink { border-inline-start-color: var(--ink); }
+.horse-lane.tone-red { border-inline-start-color: var(--accent); }
+.horse-lane.tone-green { border-inline-start-color: var(--green); }
+.horse-lane.tone-gold { border-inline-start-color: var(--gold); }
 .hl-copy { display: flex; flex-direction: column; }
 .hl-name { display: block; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
 .hl-sub { display: block; font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
 .hl-track { position: relative; height: 6px; background: var(--paper-2); border-radius: 999px; overflow: hidden; }
-.hl-fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px; transition: width 0.3s linear; }
+.hl-fill { position: absolute; inset-block: 0; inset-inline-start: 0; width: 0; border-radius: 999px; transition: width 0.3s linear; }
 .tone-ink .hl-fill { background: var(--ink); }
 .tone-red .hl-fill { background: var(--accent); }
 .tone-green .hl-fill { background: var(--green); }
 .tone-gold .hl-fill { background: var(--gold); }
-.hl-odds { font-family: var(--mono); font-size: 0.8rem; text-align: right; }
+.hl-odds { font-family: var(--mono); font-size: 0.8rem; text-align: end; }
 .hl-odds b { display: block; font-size: 0.95rem; }
 
 .derby-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.2rem 1.3rem; }
@@ -1272,7 +1281,7 @@ a { color: var(--accent); }
 .lb-row:last-child { border-bottom: none; }
 .lb-pos { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
 .lb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lb-score { font-family: var(--mono); font-size: 0.8rem; text-align: right; }
+.lb-score { font-family: var(--mono); font-size: 0.8rem; text-align: end; }
 .lb-empty, .lb-loading { padding: 0.9rem; color: var(--muted); font-size: 0.84rem; }
 .lb-save { margin-top: 0.8rem; }
 .lb-save-row { display: flex; gap: 0.5rem; }
@@ -1300,42 +1309,32 @@ a { color: var(--accent); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------------- Persian / RTL ---------------- */
-:root[lang="fa"] body,
+:root[lang="fa"] {
+  --sans: "Segoe UI", Tahoma, "Arial", sans-serif;
+  --serif: "Segoe UI", Tahoma, "Arial", sans-serif;
+  --mono: "Segoe UI", Tahoma, "Arial", sans-serif;
+}
+/* Persian is cursive; tracking separates joined letters and looks broken. */
+:root[lang="fa"] * { letter-spacing: normal !important; }
+:root[lang="fa"] body {
+  font-family: var(--sans);
+  line-height: 1.8;
+}
 :root[lang="fa"] h1,
 :root[lang="fa"] h2,
-:root[lang="fa"] h3,
-:root[lang="fa"] .brand-link {
-  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+:root[lang="fa"] h3 {
+  font-family: var(--sans);
+  line-height: 1.35;
 }
-:root[lang="fa"] .back::before {
-  content: "\2192";
-  margin-right: 0;
-  margin-left: 0.45em;
-}
-:root[lang="fa"] .derby-timer {
-  margin-left: 0;
-  margin-right: auto;
-}
-:root[lang="fa"] .auth-aside {
-  border-left: none;
-  border-right: 1px solid var(--line);
-  padding-left: 0;
-  padding-right: clamp(1.5rem, 4vw, 3rem);
-}
-@media (max-width: 980px) {
-  :root[lang="fa"] .auth-aside {
-    border-right: none;
-    padding-right: 0;
-  }
-}
+:root[lang="fa"] .back::before { content: "\2192"; }
 /* ---------------- responsive ---------------- */
 @media (max-width: 980px) {
   .game-grid { grid-template-columns: repeat(2, 1fr); }
   .menu-lower { grid-template-columns: 1fr; }
   .ranks-grid { grid-template-columns: 1fr; }
   .auth-grid { grid-template-columns: 1fr; max-width: 34rem; }
-  .auth-aside { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 2rem; }
-  .aside-board { margin-left: 0; }
+  .auth-aside { border-inline-start: none; border-top: 1px solid var(--line); padding-inline-start: 0; padding-top: 2rem; }
+  .aside-board { margin-inline-start: 0; }
 }
 
 @media (max-width: 720px) {
@@ -1349,12 +1348,12 @@ a { color: var(--accent); }
   }
   .account-copy { display: none; }
   .menu-head, .derby-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
-  .wallet-card { text-align: left; }
+  .wallet-card { text-align: start; }
   .mode-grid { grid-template-columns: 1fr; }
   .trivia-options { grid-template-columns: 1fr; }
   .horse-lane { grid-template-columns: 7rem 1fr; }
-  .hl-odds { grid-column: 1 / -1; text-align: left; }
-  .hl-odds b { display: inline; margin-left: 0.4rem; }
+  .hl-odds { grid-column: 1 / -1; text-align: start; }
+  .hl-odds b { display: inline; margin-inline-start: 0.4rem; }
 }
 
 @media (max-width: 540px) {
@@ -1389,7 +1388,8 @@ a { color: var(--accent); }
   top: 1rem;
   width: min(var(--maxw), calc(100% - 2rem));
   margin: 1rem auto 0;
-  padding: 0.68rem 0.8rem 0.68rem 1rem;
+  padding-block: 0.68rem;
+  padding-inline: 1rem 0.8rem;
   border: 1px solid rgba(223, 232, 255, 0.16);
   border-radius: 24px;
   background: rgba(10, 18, 36, 0.72);
@@ -1513,7 +1513,7 @@ a { color: var(--accent); }
   display: inline-block;
   width: 52px;
   height: 1px;
-  margin-left: 0.7rem;
+  margin-inline-start: 0.7rem;
   vertical-align: middle;
   background: rgba(236, 230, 255, 0.42);
 }
@@ -1599,7 +1599,7 @@ a { color: var(--accent); }
   content: "";
   position: absolute;
   z-index: -1;
-  right: -55px;
+  inset-inline-end: -55px;
   bottom: -75px;
   width: 170px;
   height: 170px;
@@ -1664,7 +1664,7 @@ a { color: var(--accent); }
 
 :root[data-theme="midnight"] .game-num {
   top: 1.45rem;
-  right: 1.5rem;
+  inset-inline-end: 1.5rem;
   color: var(--mid-card-muted);
 }
 
@@ -1714,7 +1714,7 @@ a { color: var(--accent); }
 }
 
 :root[data-theme="midnight"] .auth-aside {
-  border-left-color: rgba(223, 232, 255, 0.14);
+  border-inline-start-color: rgba(223, 232, 255, 0.14);
 }
 
 :root[data-theme="midnight"] .aside-cell {
@@ -1766,6 +1766,6 @@ a { color: var(--accent); }
   }
 
   :root[data-theme="midnight"] .wallet-card {
-    text-align: left;
+    text-align: start;
   }
 }
