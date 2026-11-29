@@ -1,6 +1,6 @@
 # Load Test & Capacity Report - The Arcade
 
-Date: 2026-11-28  
+Date: 2026-11-29  
 Target: `https://amirpouyan.cool-elm.boxd.sh`  
 VM: `cool-elm`, 2 vCPU, 8 GiB RAM, 98 GB disk, 1 GiB swap  
 Stack: Node 20 container (`768 MiB / 1.5 CPU`) + MongoDB 7 container (`512 MiB`, WiredTiger cache `0.25 GB`)
@@ -18,6 +18,9 @@ WebSocket endpoint from a separate Windows machine and sample the VM locally.
   errors on 1 vCPU / 4 GiB. A 200-player run also completed every room with 200/200 wagers and zero
   task errors, with one word-replay warning and one delayed auth handshake. 200 is still
   experimental and above the `MAX_USERS=60` account cap, but it is no longer a hard failure.
+- **A 73-minute, 60-round soak at 60 players completed with zero task errors.** All 60 rounds
+  finished 17 rooms each (1,020 rooms total); app RSS stayed at 83-91 MB with no creep. Mongo memory
+  peaked at 443.9 / 512 MiB (86.7%) but host `MemAvailable` stayed above 7.2 GiB.
 - **MongoDB is not the bottleneck at 60 players.** The app stayed below one core, host CPU peaked at
   about 21% of the 2 vCPU, VM-local `/healthz` p95 stayed under 5 ms, and there were zero failed
   game-level requests. Do not switch databases to fix concurrency before addressing the remaining
@@ -131,6 +134,33 @@ Eight consecutive 60-player rounds, about nine minutes total:
 
 No memory creep or room leak was visible after cleanup. The 3.77 s public health outlier was a
 single edge sample during round 2; event-loop health stayed at its normal 10 ms resolution.
+
+### 73-minute 60-player soak (post-fix)
+
+A full endurance run: 60 consecutive 65-second rounds, 73.2 minutes wall time.
+
+| Check | Result |
+|---|---|
+| Rounds | 60 / 60 completed |
+| Players per round | 60 / 60 every round |
+| Rooms per round | 17 (9 TTT, 6 Word Bomb, 2 Ink Rush); 1,020 rooms total |
+| Derby | Active in 48 rounds; 2,880/2,880 wagers accepted; skipped in 12 rounds by window timing |
+| Task errors | 0 |
+| Non-fatal warnings | 18 `That word was already played.` |
+| Derby wager p95 | 153-267 ms |
+| TTT move p95 | 167-1,242 ms |
+| Public health p95 | 191-696 ms; worst sample 5.95 s |
+| App RSS | 83-91 MB; peak 91 MB |
+| App CPU max | 25.64% of one core |
+| Mongo CPU max | 65.05% of one core |
+| Mongo memory max | 443.9 MiB / 512 MiB (86.7%) |
+| Host used max / available min | 734 MB / 7,229 MB |
+| VM local health p95 / max | 3.76 ms / 23.5 ms |
+| Host load1 max | 1.16 |
+
+The RSS band did not drift upward across the hour. The only pressure signal was Mongo's cgroup
+working set reaching ~87%; it did not affect query latency or host availability. The 5.95 s public
+health outlier is the same edge/TLS path described below, not the app event loop.
 
 ### Auth, reconnect and bot-fill scenarios
 
@@ -345,8 +375,9 @@ Relevant local artifacts:
 - `scenario-login-60.json`, `scenario-login-60-4gb.json`, `scenario-reconnect-50.json`,
   `scenario-botfill.json`, `scenario-restart.json`
 - `soak-postfix-1.json` through `soak-postfix-8.json`
+- `soak-game-1h-1.json` through `soak-game-1h-60.json`
 - `metrics-10.log`, `metrics-30.log`, `metrics-60.log`, `metrics-100.log`, `metrics-200.log`
-- `metrics-soak.log`, `metrics-game-soak.log`
+- `metrics-soak.log`, `metrics-game-soak.log`, `metrics-soak-1h2.log`
 - `mpstat-60b.log`, `vmstat-60b.log`, `pidstat-node-60b.log`, `pidstat-mongo-60b.log`
 - `soak-game-1.json` through `soak-game-8.json`
 - `test/k6/read-10-summary.json`, `read-100-summary.json`,
@@ -357,8 +388,11 @@ credentials or generated artifacts.
 
 ## 11. Cleanup state
 
-- Post-fix test accounts removed: **202 users, 372 sessions, 1,192 point events, 770 bets**.
-  This covers every seeded account from the 60/100/200 runs; the cleanup deleted only those IDs.
+- Final long-soak accounts removed: **60 users, 60 sessions, 3,300 point events, 2,880 bets**.
+- Earlier post-fix accounts removed: **262 users, 372 sessions, 2,404 point events, 1,850 bets**
+  (60/100/200 runs, restart test, and the aborted first soak).
+- Total test data removed: **322 users, 432 sessions, 5,704 point events, 4,730 bets**. The cleanup
+  deleted only seeded IDs.
 - The VM was restored to **2 vCPU / 8 GiB** after the 4 GiB matrix.
 - Active real users were not modified: `amirpouyan` 279, `amirpouyan2` 81, `sajad` 0.
-- Final health: `ok: true`, `db: online`, `rooms: 0`, `sockets: 1`, `derbyPhase: results`.
+- Final health: `ok: true`, `db: online`, `rooms: 0`, `sockets: 1`, `derbyPhase: betting`.
