@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="midnight">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#f2eee5" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#071427" />
   <script src="js/boot.js"></script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161512'/%3E%3Cpath d='M10 8v16M22 8v16M8 10h16M8 22h16' stroke='%23f2eee5' stroke-width='1.6'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4f9ff'/%3E%3Cpath d='M10 8v16M22 8v16M8 10h16M8 22h16' stroke='%230a1d38' stroke-width='1.8'/%3E%3C/svg%3E" />
   <title>The Arcade — eleven games, one ledger</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -84,6 +84,12 @@
         </nav>
 
         <div class="account">
+          <button type="button" id="notify-btn" class="theme-toggle notify-toggle" aria-label="Notifications" title="Notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+              <path d="M10 21h4"></path>
+            </svg>
+          </button>
           <button type="button" id="lang-toggle" class="theme-toggle lang-toggle" aria-label="Change language to Persian" title="Change language to Persian" data-i18n-skip>&#1601;&#1575;</button>
           <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Change theme" title="Theme: Default">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -106,6 +112,69 @@
 
         <!-- ================= MENU ================= -->
         <section id="menu" class="screen active">
+          <div class="menu-backdrop" aria-hidden="true">
+            <svg class="menu-city" viewBox="0 0 1600 420" preserveAspectRatio="none">
+              <g fill="#081b34">
+                <rect x="0" y="302" width="54" height="118"/>
+                <rect x="58" y="264" width="42" height="156"/>
+                <rect x="104" y="320" width="68" height="100"/>
+                <rect x="176" y="236" width="36" height="184"/>
+                <rect x="216" y="286" width="72" height="134"/>
+                <rect x="292" y="250" width="48" height="170"/>
+                <rect x="344" y="312" width="86" height="108"/>
+                <rect x="434" y="226" width="42" height="194"/>
+                <rect x="480" y="278" width="64" height="142"/>
+                <rect x="548" y="244" width="52" height="176"/>
+                <rect x="604" y="316" width="78" height="104"/>
+                <rect x="686" y="258" width="46" height="162"/>
+                <rect x="736" y="296" width="70" height="124"/>
+                <rect x="810" y="232" width="40" height="188"/>
+                <rect x="854" y="272" width="62" height="148"/>
+                <rect x="920" y="310" width="84" height="110"/>
+                <rect x="1008" y="246" width="44" height="174"/>
+                <rect x="1056" y="288" width="68" height="132"/>
+                <rect x="1128" y="252" width="50" height="168"/>
+                <rect x="1182" y="318" width="80" height="102"/>
+                <rect x="1266" y="238" width="42" height="182"/>
+                <rect x="1312" y="276" width="66" height="144"/>
+                <rect x="1382" y="304" width="86" height="116"/>
+                <rect x="1472" y="250" width="48" height="170"/>
+                <rect x="1524" y="292" width="76" height="128"/>
+              </g>
+              <g fill="#2b74c9" opacity=".4">
+                <rect x="66" y="278" width="5" height="7"/><rect x="78" y="278" width="5" height="7"/>
+                <rect x="66" y="294" width="5" height="7"/><rect x="78" y="310" width="5" height="7"/>
+                <rect x="188" y="252" width="5" height="7"/><rect x="188" y="270" width="5" height="7"/>
+                <rect x="300" y="266" width="5" height="7"/><rect x="316" y="266" width="5" height="7"/>
+                <rect x="300" y="284" width="5" height="7"/><rect x="316" y="302" width="5" height="7"/>
+                <rect x="444" y="242" width="5" height="7"/><rect x="444" y="260" width="5" height="7"/>
+                <rect x="560" y="260" width="5" height="7"/><rect x="576" y="260" width="5" height="7"/>
+                <rect x="560" y="278" width="5" height="7"/><rect x="576" y="296" width="5" height="7"/>
+                <rect x="698" y="274" width="5" height="7"/><rect x="698" y="292" width="5" height="7"/>
+                <rect x="822" y="248" width="5" height="7"/><rect x="822" y="266" width="5" height="7"/>
+                <rect x="1020" y="262" width="5" height="7"/><rect x="1020" y="280" width="5" height="7"/>
+                <rect x="1140" y="268" width="5" height="7"/><rect x="1156" y="268" width="5" height="7"/>
+                <rect x="1140" y="286" width="5" height="7"/><rect x="1156" y="304" width="5" height="7"/>
+                <rect x="1278" y="254" width="5" height="7"/><rect x="1278" y="272" width="5" height="7"/>
+                <rect x="1484" y="266" width="5" height="7"/><rect x="1484" y="284" width="5" height="7"/>
+              </g>
+              <path d="M0 420V376l54-14 42 18 68-10 36 14 72-18 48 12 86-8 42 16 64-14 52 18 78-10 46 14 70-16 40 18 62-12 84 14 44-16 68 12 50-18 80 16 42-14 66 18 86-12 48 16 76-10v52z" fill="#061426" opacity=".92"/>
+              <g fill="#bfe2ff">
+                <circle cx="286" cy="92" r="1.4" opacity=".8"/>
+                <circle cx="1268" cy="128" r="1.2" opacity=".7"/>
+                <circle cx="1462" cy="74" r="1.6" opacity=".9"/>
+                <circle cx="1118" cy="62" r="1" opacity=".55"/>
+                <circle cx="520" cy="120" r="1" opacity=".5"/>
+              </g>
+              <g stroke="#b9dcff" stroke-width="1" opacity=".55">
+                <path d="M1280 108v18M1271 117h18"/>
+                <path d="M1460 52v22M1449 63h22"/>
+              </g>
+            </svg>
+            <span class="menu-spark menu-spark-a"></span>
+            <span class="menu-spark menu-spark-b"></span>
+            <span class="menu-spark menu-spark-c"></span>
+          </div>
           <div class="menu-head">
             <div>
               <p class="kicker">Season one · sixty seats</p>
@@ -121,7 +190,7 @@
 
           <div class="game-grid" id="game-grid">
             <button class="game-card" data-game="barricade" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M12 3.5v17M3.5 12h17"/><path d="M14 8.5h5.5V10H14z" fill="currentColor" stroke="none"/></svg></span>
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M12 3.5v17M3.5 12h17"/></svg></span>
               <span class="game-num">01</span>
               <span class="game-title">Barricade</span>
               <span class="game-desc">Race your pawn across a nine-by-nine board. Spend walls to lengthen the other player's road.</span>
@@ -145,7 +214,7 @@
             </button>
 
             <button class="game-card" data-game="reversi" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><path d="M9 7a5 5 0 0 1 0 10z" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="5"/></svg></span>
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/><circle cx="12" cy="12" r="3.2"/></svg></span>
               <span class="game-num">04</span>
               <span class="game-title">Reversi</span>
               <span class="game-desc">Outflank and flip. Corners are worth more than they look, and forced passes are handled.</span>
@@ -161,7 +230,7 @@
             </button>
 
             <button class="game-card" data-game="trivia" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9.8 9a2.2 2.2 0 1 1 2.7 2.1c-.6.2-.8.6-.8 1.2"/><circle cx="11.7" cy="14.4" r=".7" fill="currentColor" stroke="none"/></svg></span>
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4h11l-2.2 4L17 12H6"/></svg></span>
               <span class="game-num">06</span>
               <span class="game-title">Trivia Royale</span>
               <span class="game-desc">The same question for everyone. Faster correct answers are worth more.</span>

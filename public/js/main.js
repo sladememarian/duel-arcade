@@ -6,19 +6,18 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   // ---------------- theme ----------------
-  const THEMES = ['default', 'midnight', 'dark'];
-  const THEME_LABELS = { default: 'Default', midnight: 'Midnight', dark: 'Dark' };
-  const THEME_COLORS = { default: '#f2eee5', midnight: '#121a2f', dark: '#121210' };
+  const THEMES = ['midnight', 'default', 'dark'];
+  const THEME_LABELS = { default: 'Paper', midnight: 'Midnight', dark: 'Dark' };
+  const THEME_COLORS = { default: '#f2eee5', midnight: '#071427', dark: '#121210' };
 
   function currentTheme() {
     const t = document.documentElement.getAttribute('data-theme');
-    return t === 'midnight' || t === 'dark' ? t : 'default';
+    return t === 'default' || t === 'dark' ? t : 'midnight';
   }
 
   function applyTheme(theme, persist) {
-    const t = THEMES.includes(theme) ? theme : 'default';
-    if (t === 'default') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', t);
+    const t = THEMES.includes(theme) ? theme : 'midnight';
+    document.documentElement.setAttribute('data-theme', t);
     const dark = t !== 'default';
     document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
 
@@ -458,6 +457,8 @@
   // ---------------- theme toggle ----------------
   const themeBtn = $('#theme-toggle');
   if (themeBtn) themeBtn.addEventListener('click', cycleTheme);
+  const notifyBtn = $('#notify-btn');
+  if (notifyBtn) notifyBtn.addEventListener('click', () => toast('No new notifications.'));
 
   // ---------------- nav ----------------
   $$('[data-nav]').forEach((b) => {

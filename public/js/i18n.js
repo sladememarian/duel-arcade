@@ -37,6 +37,8 @@
     "Play": "بازی",
     "Ranks": "رتبه‌ها",
     "Change theme": "تغییر پوسته",
+    "Notifications": "اعلان‌ها",
+    "No new notifications.": "اعلان جدیدی نیست.",
     "Signed in": "وارد شده‌اید",
     "Sign out": "خروج",
     "Season one · sixty seats": "فصل اول · شصت جایگاه",

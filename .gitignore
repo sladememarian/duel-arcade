@@ -1,6 +1,7 @@
 node_modules
 npm-debug.log
 .env
+images/
 load-users*.json
 test/k6/load-users.json
 load-result*.json
