@@ -110,6 +110,7 @@
         <!-- ================= MENU ================= -->
         <section id="menu" class="screen active">
           <div class="menu-backdrop" aria-hidden="true">
+            <span class="menu-arc"></span>
             <svg class="menu-city" viewBox="0 0 1600 420" preserveAspectRatio="none">
               <g class="city-blocks">
                 <rect x="0" y="302" width="54" height="118"/>
@@ -186,72 +187,81 @@
           </div>
 
           <div class="game-grid" id="game-grid">
-            <button class="game-card" data-game="g2048" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span>
-              <span class="game-num">01</span>
-              <span class="game-title">2048</span>
-              <span class="game-desc">Swipe to merge equal tiles. A solo run with a fixed completion prize.</span>
-              <span class="game-meta"><span>Solo</span><span>Offline pool 20</span></span>
-            </button>
-
-            <button class="game-card" data-game="memory" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="10" height="12" rx="1.5"/><rect x="11" y="3" width="10" height="12" rx="1.5"/></svg></span>
-              <span class="game-num">02</span>
-              <span class="game-title">Memory Match</span>
-              <span class="game-desc">Flip cards, find every pair. Fewer moves and a quicker clock earn the prize.</span>
-              <span class="game-meta"><span>Solo</span><span>Offline pool 20</span></span>
-            </button>
-
             <button class="game-card" data-game="barricade" type="button">
+              <span class="game-art art-castle" aria-hidden="true"><svg viewBox="0 0 220 170" fill="currentColor"><path d="M0 170V112h18V94h14v18h16V82h18v30h14V96h18v16h20V72h20v40h14V88h18v24h14V98h18v14h20V80h18v32h14v58z" opacity=".85"/><path d="M36 132h8v12h-8zm22 0h8v12h-8zm52 0h8v12h-8zm22 0h8v12h-8zm40 0h8v12h-8z" opacity=".55"/></svg></span>
               <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M12 3.5v17M3.5 12h17"/></svg></span>
-              <span class="game-num">03</span>
+              <span class="game-num">01</span>
               <span class="game-title">Barricade</span>
-              <span class="game-desc">Race your pawn across a nine-by-nine board. Spend walls to lengthen the other player's road.</span>
+              <span class="game-desc">Build and defend. A classic strategy game where every move counts.</span>
               <span class="game-meta"><span>2 players</span><span>Online pool 140</span></span>
             </button>
 
             <button class="game-card" data-game="ttt" type="button">
+              <span class="game-art art-ttt" aria-hidden="true"><svg viewBox="0 0 180 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M60 20v160M120 20v160M20 70h140M20 130h140" opacity=".7"/><circle cx="149" cy="36" r="19"/><path d="M136 156l26 26M162 156l-26 26"/></svg></span>
               <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>
-              <span class="game-num">04</span>
+              <span class="game-num">02</span>
               <span class="game-title">Infinite Tic Tac Toe</span>
-              <span class="game-desc">Three marks each. Place a fourth and your oldest vanishes, so every line is borrowed.</span>
+              <span class="game-desc">A timeless classic. Play forever on an infinite board.</span>
               <span class="game-meta"><span>2 players</span><span>Online pool 110</span></span>
             </button>
 
             <button class="game-card" data-game="connect4" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="6" r="2.2"/><circle cx="7" cy="12" r="2.2"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></svg></span>
-              <span class="game-num">05</span>
+              <span class="game-art art-connect4" aria-hidden="true"><svg viewBox="0 0 180 200" fill="currentColor"><g opacity=".4"><circle cx="32" cy="28" r="17"/><circle cx="76" cy="28" r="17"/><circle cx="120" cy="28" r="17"/><circle cx="154" cy="28" r="17"/><circle cx="32" cy="72" r="17"/><circle cx="76" cy="72" r="17"/><circle cx="120" cy="72" r="17"/><circle cx="154" cy="72" r="17"/><circle cx="32" cy="116" r="17"/><circle cx="76" cy="116" r="17"/><circle cx="120" cy="116" r="17"/><circle cx="154" cy="116" r="17"/><circle cx="32" cy="160" r="17"/><circle cx="76" cy="160" r="17"/><circle cx="120" cy="160" r="17"/><circle cx="154" cy="160" r="17"/></g><g opacity=".92"><circle cx="120" cy="72" r="17"/><circle cx="120" cy="116" r="17"/><circle cx="76" cy="116" r="17"/><circle cx="76" cy="160" r="17"/><circle cx="154" cy="160" r="17"/></g></svg></span>
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6.7l8 1.7M8 17.3l8 .2M6 8v8M18 11v5"/></svg></span>
+              <span class="game-num">03</span>
               <span class="game-title">Connect 4</span>
               <span class="game-desc">Drop discs, build a line of four. The house AI plays minimax; humans play looser.</span>
               <span class="game-meta"><span>2 players</span><span>Online pool 140</span></span>
             </button>
 
             <button class="game-card" data-game="reversi" type="button">
+              <span class="game-art art-reversi" aria-hidden="true"><svg viewBox="0 0 200 170" fill="currentColor"><circle cx="42" cy="42" r="28"/><circle cx="140" cy="54" r="28"/><circle cx="128" cy="124" r="28"/><g fill="none" stroke="currentColor" stroke-width="6"><circle cx="92" cy="32" r="28"/><circle cx="64" cy="112" r="28"/><circle cx="24" cy="134" r="20"/></g></svg></span>
               <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/><circle cx="12" cy="12" r="3.2"/></svg></span>
-              <span class="game-num">06</span>
+              <span class="game-num">04</span>
               <span class="game-title">Reversi</span>
-              <span class="game-desc">Outflank and flip. Corners are worth more than they look, and forced passes are handled.</span>
+              <span class="game-desc">Flip your opponent's pieces and control the board.</span>
               <span class="game-meta"><span>2 players</span><span>Online pool 140</span></span>
             </button>
 
             <button class="game-card" data-game="island" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18c3-2 6-2 9 0s6 2 9 0"/><path d="M12 18V9"/><path d="M12 9c-3-1-5-3-5-5 3 0 5 2 5 5zM12 9c3-1 5-3 5-5-3 0-5 2-5 5z"/></svg></span>
-              <span class="game-num">07</span>
+              <span class="game-art art-island" aria-hidden="true"><svg viewBox="0 0 220 200" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M108 188c-18-12-30-34-34-64"/><path d="M74 124C40 122 22 108 12 86c22-8 44-2 62 16"/><path d="M76 124c-10-26-4-48 14-68 14 16 18 38 8 68"/><path d="M76 124c22-20 46-24 68-10-12 20-34 28-68 10z"/><path d="M78 126c26-8 48-2 62 18-22 10-44 4-62-18z"/><path d="M42 188c18-8 36-8 54 0" opacity=".7"/></svg></span>
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c-2.8 0-4.6-1.3-5.5-3.2 2.6-.6 4.5.2 5.5 1.8 1-1.6 2.9-2.4 5.5-1.8-.9 1.9-2.7 3.2-5.5 3.2z"/><path d="M3 21c3-1.4 6-1.4 9 0s6 1.4 9 0"/></svg></span>
+              <span class="game-num">05</span>
               <span class="game-title">Island</span>
               <span class="game-desc">Whisper in private, then vote someone out. Ties skip the night; the dead decide the final two.</span>
               <span class="game-meta"><span>3–10 players</span><span>Online pool 220</span></span>
             </button>
 
             <button class="game-card" data-game="trivia" type="button">
+              <span class="game-art art-trivia" aria-hidden="true"><svg viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M52 24h76v26c0 28-17 48-38 48S52 78 52 50z"/><path d="M52 34H30v10c0 20 13 34 32 36M128 34h22v10c0 20-13 34-32 36"/><path d="M90 98v26M64 152h52M68 152c0-18 8-28 22-28s22 10 22 28"/></svg></span>
               <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4h11l-2.2 4L17 12H6"/></svg></span>
-              <span class="game-num">08</span>
+              <span class="game-num">06</span>
               <span class="game-title">Trivia Royale</span>
               <span class="game-desc">The same question for everyone. Faster correct answers are worth more.</span>
               <span class="game-meta"><span>3–12 players</span><span>Online pool 190</span></span>
             </button>
 
+            <button class="game-card" data-game="g2048" type="button">
+              <span class="game-art art-tiles" aria-hidden="true"><svg viewBox="0 0 180 170" fill="none" stroke="currentColor" stroke-width="5"><rect x="20" y="28" width="58" height="58" rx="10"/><rect x="92" y="28" width="58" height="58" rx="10"/><rect x="20" y="100" width="58" height="58" rx="10"/><rect x="92" y="100" width="58" height="58" rx="10"/><path d="M40 57h18M112 57h18M40 129h18M120 129h18M49 48v18M121 48v18M49 120v18M129 120v18"/></svg></span>
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span>
+              <span class="game-num">07</span>
+              <span class="game-title">2048</span>
+              <span class="game-desc">Swipe to merge equal tiles. A solo run with a fixed completion prize.</span>
+              <span class="game-meta"><span>Solo</span><span>Offline pool 20</span></span>
+            </button>
+
+            <button class="game-card" data-game="memory" type="button">
+              <span class="game-art art-cards" aria-hidden="true"><svg viewBox="0 0 200 180" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="28" y="42" width="80" height="112" rx="10" transform="rotate(-10 68 98)"/><rect x="94" y="30" width="80" height="112" rx="10" transform="rotate(9 134 86)"/><path d="M115 86l7 14 16 2-12 11 3 16-14-7-14 7 3-16-12-11 16-2z"/></svg></span>
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="10" height="12" rx="1.5"/><rect x="11" y="3" width="10" height="12" rx="1.5"/></svg></span>
+              <span class="game-num">08</span>
+              <span class="game-title">Memory Match</span>
+              <span class="game-desc">Flip cards, find every pair. Fewer moves and a quicker clock earn the prize.</span>
+              <span class="game-meta"><span>Solo</span><span>Offline pool 20</span></span>
+            </button>
+
             <button class="game-card" data-game="wordbomb" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M5 7h4M15 17h4M13 5h4M5 17h4"/></svg></span>
+              <span class="game-art art-bomb" aria-hidden="true"><svg viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="78" cy="105" r="42"/><path d="M108 72c12-18 25-24 42-18"/><path d="M142 38l6-14M154 52l16-4M130 28l-2-16"/><path d="M66 94h4M86 94h4M76 116c6 5 12 5 18 0"/></svg></span>
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="13" r="6"/><path d="M15.5 8.5c1.4-2.1 3-3.2 5.2-3.2M18 4l1.2-2.2M20.5 5.2l2.2-.8M16.5 2.8l-.4-2"/></svg></span>
               <span class="game-num">09</span>
               <span class="game-title">Word Bomb</span>
               <span class="game-desc">A bigram appears. Every player needs one fresh word that contains it, before the clock burns down.</span>
@@ -259,7 +269,8 @@
             </button>
 
             <button class="game-card" data-game="inkrush" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 10a6 6 0 0 1-12 0c0-3.8 6-10 6-10z"/><path d="M9 13a3 3 0 0 0 3 3"/></svg></span>
+              <span class="game-art art-ink" aria-hidden="true"><svg viewBox="0 0 200 180" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M34 132c22-20 44-20 66 0s44 20 66 0"/><path d="M40 108l58-58 18 18-58 58z"/><path d="M98 50l18-18 18 18-18 18"/><path d="M146 128c8-8 16-8 24 0"/></svg></span>
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4.8-4.8"/><path d="M6.8 17.2 14 10l2.8 2.8-7.2 7.2z"/><path d="M14 10l2.2-2.2 2.8 2.8L16.8 13"/><path d="M17 19.5c1.5-1.5 3-1.5 4.5 0"/></svg></span>
               <span class="game-num">10</span>
               <span class="game-title">Ink Rush</span>
               <span class="game-desc">The word says one colour; the ink says another. Tap the ink. Faster taps score more.</span>
@@ -267,6 +278,7 @@
             </button>
 
             <button class="game-card game-card-derby" data-game="derby" type="button">
+              <span class="game-art art-derby" aria-hidden="true"><svg viewBox="0 0 200 180" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 24v132M86 24v132M40 42h46M40 68h46M40 94h46M40 120h46"/><path d="M126 32c20 0 34 15 34 36v22c0 14-7 25-19 31l6 17M148 138c-15 10-31 13-48 10"/><path d="M136 66h8M160 88h8"/></svg></span>
               <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4l8 3-8 3"/><path d="M14 20V9l6 3"/><circle cx="6" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg></span>
               <span class="game-num">11</span>
               <span class="game-title">The Derby</span>

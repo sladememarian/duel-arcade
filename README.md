@@ -13,14 +13,14 @@ theme: serif display, mono metadata, no emoji chrome.
 
 | # | Game | Players | How you win |
 |---|------|---------|-------------|
-| 01 | 2048 | Solo | Merge tiles, finish a run |
-| 02 | Memory Match | Solo | Clear the board in few moves and little time |
-| 03 | Barricade (Quoridor) | 2 | Reach the far row, or wall your rival into a longer road |
-| 04 | Infinite Tic Tac Toe | 2 | Three marks each; the fourth removes your oldest |
-| 05 | Connect 4 | 2 | Four in a row, any direction |
-| 06 | Reversi / Othello | 2 | Flip the most discs |
-| 07 | Island | 3–10 | Whisper, vote, survive; ghosts decide the final two |
-| 08 | Trivia Royale | 3–12 | Same questions for all; faster correct answers score more |
+| 01 | Barricade (Quoridor) | 2 | Reach the far row, or wall your rival into a longer road |
+| 02 | Infinite Tic Tac Toe | 2 | Three marks each; the fourth removes your oldest |
+| 03 | Connect 4 | 2 | Four in a row, any direction |
+| 04 | Reversi / Othello | 2 | Flip the most discs |
+| 05 | Island | 3–10 | Whisper, vote, survive; ghosts decide the final two |
+| 06 | Trivia Royale | 3–12 | Same questions for all; faster correct answers score more |
+| 07 | 2048 | Solo | Merge tiles, finish a run |
+| 08 | Memory Match | Solo | Clear the board in few moves and little time |
 | 09 | Word Bomb | 3–8 | Submit a word containing the bigram before the clock ends |
 | 10 | Ink Rush | 3–8 | Tap the **ink colour**, not the word; faster is better |
 | 11 | The Derby | Everyone | Wager points on a live race; winning tickets split the pool |

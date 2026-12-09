@@ -356,7 +356,13 @@
     "Third": "سوم",
     "Winner": "برنده",
     "Nobody wins.": "هیچ‌کس برنده نمی‌شود.",
-    "The vote is open.": "رأی‌گیری باز است."
+    "The vote is open.": "رأی‌گیری باز است.",
+    "Build and defend. A classic strategy game where every move counts.":
+      "مهره‌ات را در صفحه‌ی ۹×۹ حرکت بده. با دیوارها راه حریف را طولانی‌تر کن.",
+    "A timeless classic. Play forever on an infinite board.":
+      "هر بازیکن سه مهره دارد. با گذاشتن مهره‌ی چهارم، قدیمی‌ترین مهره حذف می‌شود؛ هیچ خطی دائمی نیست.",
+    "Flip your opponent's pieces and control the board.":
+      "محاصره کن و برگردان. گوشه‌ها ارزش بیشتری دارند و پاس‌های اجباری مدیریت می‌شوند.",
   };
 
   const PATTERNS = [

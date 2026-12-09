@@ -38,7 +38,7 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
   maxHttpBufferSize: 32 * 1024,
-  perMessageDeflate: false, // small, frequent messages �?? compression costs CPU
+  perMessageDeflate: false, // small, frequent messages; compression costs CPU
   pingInterval: 25000,
   pingTimeout: 20000,
 });
