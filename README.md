@@ -97,7 +97,7 @@ server-side before they are accepted.
 ```bash
 npm install
 npm start              # http://localhost:3000
-npm test               # pure-logic unit tests (66)
+npm test               # pure-logic unit tests (70)
 npm run test:e2e       # socket.io integration tests, isolated server (34)
 npm run test:e2e:live  # DB-backed suite against a running stack (34)
 ```
