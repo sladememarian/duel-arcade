@@ -73,8 +73,9 @@ app.use(express.static(path.join(__dirname, 'public'), {
   maxAge: process.env.NODE_ENV === 'production' ? '1h' : 0,
   index: 'index.html',
   setHeaders: (res, filePath) => {
-    // Never cache the shell: a deploy should be picked up on the next load.
-    if (filePath.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache');
+    // Revalidate the shell and code on every load so a deploy can never mix a new
+    // HTML document with a stale stylesheet or script.
+    if (/\.(?:html|css|js)$/.test(filePath)) res.setHeader('Cache-Control', 'no-cache');
   },
 }));
 

@@ -135,8 +135,8 @@ healthchecks, restart policies, memory limits and capped JSON logs.
 | `COOKIE_SECURE` | `false` | Set `true` when served over HTTPS |
 | `NODE_ENV` | — | `production` enables one-hour static caching |
 
-The shell HTML is always served `Cache-Control: no-cache`, so a deploy is picked up on the
-next load.
+HTML, CSS and JS are served `Cache-Control: no-cache` and revalidated with ETags, so a
+deploy is picked up on the next load without mixing old assets with new markup.
 
 ## 60-player load test
 
