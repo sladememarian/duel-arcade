@@ -6,23 +6,23 @@ live pari-mutuel horse race.
 
 Built with **Node.js + Express + Socket.io** and a **vanilla HTML/CSS/JS** front end.
 MongoDB runs **inside Docker Compose** — there is no external database or third-party
-service to wire up. The interface is a warm paper-and-ink editorial theme: serif display,
-mono metadata, no emoji chrome.
+service to wire up. The interface ships with a navy midnight theme and a daylight light
+theme: serif display, mono metadata, no emoji chrome.
 
 ## Games
 
 | # | Game | Players | How you win |
 |---|------|---------|-------------|
-| 01 | Barricade (Quoridor) | 2 | Reach the far row, or wall your rival into a longer road |
-| 02 | Infinite Tic Tac Toe | 2 | Three marks each; the fourth removes your oldest |
-| 03 | Connect 4 | 2 | Four in a row, any direction |
-| 04 | Reversi / Othello | 2 | Flip the most discs |
-| 05 | Island | 3–10 | Whisper, vote, survive; ghosts decide the final two |
-| 06 | Trivia Royale | 3–12 | Same questions for all; faster correct answers score more |
-| 07 | Word Bomb | 3–8 | Submit a word containing the bigram before the clock ends |
-| 08 | Ink Rush | 3–8 | Tap the **ink colour**, not the word; faster is better |
-| 09 | 2048 | Solo | Merge tiles, finish a run |
-| 10 | Memory Match | Solo | Clear the board in few moves and little time |
+| 01 | 2048 | Solo | Merge tiles, finish a run |
+| 02 | Memory Match | Solo | Clear the board in few moves and little time |
+| 03 | Barricade (Quoridor) | 2 | Reach the far row, or wall your rival into a longer road |
+| 04 | Infinite Tic Tac Toe | 2 | Three marks each; the fourth removes your oldest |
+| 05 | Connect 4 | 2 | Four in a row, any direction |
+| 06 | Reversi / Othello | 2 | Flip the most discs |
+| 07 | Island | 3–10 | Whisper, vote, survive; ghosts decide the final two |
+| 08 | Trivia Royale | 3–12 | Same questions for all; faster correct answers score more |
+| 09 | Word Bomb | 3–8 | Submit a word containing the bigram before the clock ends |
+| 10 | Ink Rush | 3–8 | Tap the **ink colour**, not the word; faster is better |
 | 11 | The Derby | Everyone | Wager points on a live race; winning tickets split the pool |
 
 Two-player games offer **matchmaking**, **private rooms** (four-character code), and
@@ -233,7 +233,7 @@ game/reversi.js        Reversi engine · reversiAI.js
 game/island.js         Island engine (whisper / vote / ghost vote)
 game/trivia.js         Trivia engine · triviaQuestions.js
 public/index.html      Auth, shell, menu, all game screens
-public/style.css       Paper-and-ink design system, responsive
+public/style.css       Dark/light design system, responsive
 public/js/main.js      window.Arcade: navigation, matchmaking, board flow, points
 public/js/auth.js      Sign in / register / sign out, session boot
 public/js/{island,trivia,wordbomb,inkrush,derby}.js

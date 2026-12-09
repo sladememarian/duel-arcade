@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="midnight">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#071427" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#06101d" />
   <script src="js/boot.js"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4f9ff'/%3E%3Cpath d='M10 8v16M22 8v16M8 10h16M8 22h16' stroke='%230a1d38' stroke-width='1.8'/%3E%3C/svg%3E" />
   <title>The Arcade — eleven games, one ledger</title>
@@ -84,17 +84,14 @@
         </nav>
 
         <div class="account">
-          <button type="button" id="notify-btn" class="theme-toggle notify-toggle" aria-label="Notifications" title="Notifications">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
-              <path d="M10 21h4"></path>
-            </svg>
-          </button>
           <button type="button" id="lang-toggle" class="theme-toggle lang-toggle" aria-label="Change language to Persian" title="Change language to Persian" data-i18n-skip>&#1601;&#1575;</button>
-          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Change theme" title="Theme: Default">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="7.5"></circle>
-              <path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" stroke="none"></path>
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Change theme" title="Theme: Dark">
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 14.3A8.2 8.2 0 0 1 9.7 3.8 8.4 8.4 0 1 0 20.2 14.3z"></path>
+            </svg>
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2"></circle>
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
             </svg>
           </button>
           <div class="account-chip" title="Signed in">
@@ -114,7 +111,7 @@
         <section id="menu" class="screen active">
           <div class="menu-backdrop" aria-hidden="true">
             <svg class="menu-city" viewBox="0 0 1600 420" preserveAspectRatio="none">
-              <g fill="#081b34">
+              <g class="city-blocks">
                 <rect x="0" y="302" width="54" height="118"/>
                 <rect x="58" y="264" width="42" height="156"/>
                 <rect x="104" y="320" width="68" height="100"/>
@@ -141,7 +138,7 @@
                 <rect x="1472" y="250" width="48" height="170"/>
                 <rect x="1524" y="292" width="76" height="128"/>
               </g>
-              <g fill="#2b74c9" opacity=".4">
+              <g class="city-windows" opacity=".4">
                 <rect x="66" y="278" width="5" height="7"/><rect x="78" y="278" width="5" height="7"/>
                 <rect x="66" y="294" width="5" height="7"/><rect x="78" y="310" width="5" height="7"/>
                 <rect x="188" y="252" width="5" height="7"/><rect x="188" y="270" width="5" height="7"/>
@@ -158,15 +155,15 @@
                 <rect x="1278" y="254" width="5" height="7"/><rect x="1278" y="272" width="5" height="7"/>
                 <rect x="1484" y="266" width="5" height="7"/><rect x="1484" y="284" width="5" height="7"/>
               </g>
-              <path d="M0 420V376l54-14 42 18 68-10 36 14 72-18 48 12 86-8 42 16 64-14 52 18 78-10 46 14 70-16 40 18 62-12 84 14 44-16 68 12 50-18 80 16 42-14 66 18 86-12 48 16 76-10v52z" fill="#061426" opacity=".92"/>
-              <g fill="#bfe2ff">
+              <path class="city-silhouette" d="M0 420V376l54-14 42 18 68-10 36 14 72-18 48 12 86-8 42 16 64-14 52 18 78-10 46 14 70-16 40 18 62-12 84 14 44-16 68 12 50-18 80 16 42-14 66 18 86-12 48 16 76-10v52z" opacity=".92"/>
+              <g class="city-stars">
                 <circle cx="286" cy="92" r="1.4" opacity=".8"/>
                 <circle cx="1268" cy="128" r="1.2" opacity=".7"/>
                 <circle cx="1462" cy="74" r="1.6" opacity=".9"/>
                 <circle cx="1118" cy="62" r="1" opacity=".55"/>
                 <circle cx="520" cy="120" r="1" opacity=".5"/>
               </g>
-              <g stroke="#b9dcff" stroke-width="1" opacity=".55">
+              <g class="city-cross" stroke-width="1" opacity=".55">
                 <path d="M1280 108v18M1271 117h18"/>
                 <path d="M1460 52v22M1449 63h22"/>
               </g>
@@ -189,73 +186,9 @@
           </div>
 
           <div class="game-grid" id="game-grid">
-            <button class="game-card" data-game="barricade" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M12 3.5v17M3.5 12h17"/></svg></span>
-              <span class="game-num">01</span>
-              <span class="game-title">Barricade</span>
-              <span class="game-desc">Race your pawn across a nine-by-nine board. Spend walls to lengthen the other player's road.</span>
-              <span class="game-meta"><span>2 players</span><span>Online pool 140</span></span>
-            </button>
-
-            <button class="game-card" data-game="ttt" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>
-              <span class="game-num">02</span>
-              <span class="game-title">Infinite Tic Tac Toe</span>
-              <span class="game-desc">Three marks each. Place a fourth and your oldest vanishes, so every line is borrowed.</span>
-              <span class="game-meta"><span>2 players</span><span>Online pool 110</span></span>
-            </button>
-
-            <button class="game-card" data-game="connect4" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="6" r="2.2"/><circle cx="7" cy="12" r="2.2"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></svg></span>
-              <span class="game-num">03</span>
-              <span class="game-title">Connect 4</span>
-              <span class="game-desc">Drop discs, build a line of four. The house AI plays minimax; humans play looser.</span>
-              <span class="game-meta"><span>2 players</span><span>Online pool 140</span></span>
-            </button>
-
-            <button class="game-card" data-game="reversi" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/><circle cx="12" cy="12" r="3.2"/></svg></span>
-              <span class="game-num">04</span>
-              <span class="game-title">Reversi</span>
-              <span class="game-desc">Outflank and flip. Corners are worth more than they look, and forced passes are handled.</span>
-              <span class="game-meta"><span>2 players</span><span>Online pool 140</span></span>
-            </button>
-
-            <button class="game-card" data-game="island" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18c3-2 6-2 9 0s6 2 9 0"/><path d="M12 18V9"/><path d="M12 9c-3-1-5-3-5-5 3 0 5 2 5 5zM12 9c3-1 5-3 5-5-3 0-5 2-5 5z"/></svg></span>
-              <span class="game-num">05</span>
-              <span class="game-title">Island</span>
-              <span class="game-desc">Whisper in private, then vote someone out. Ties skip the night; the dead decide the final two.</span>
-              <span class="game-meta"><span>3–10 players</span><span>Online pool 220</span></span>
-            </button>
-
-            <button class="game-card" data-game="trivia" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4h11l-2.2 4L17 12H6"/></svg></span>
-              <span class="game-num">06</span>
-              <span class="game-title">Trivia Royale</span>
-              <span class="game-desc">The same question for everyone. Faster correct answers are worth more.</span>
-              <span class="game-meta"><span>3–12 players</span><span>Online pool 190</span></span>
-            </button>
-
-            <button class="game-card" data-game="wordbomb" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M5 7h4M15 17h4M13 5h4M5 17h4"/></svg></span>
-              <span class="game-num">07</span>
-              <span class="game-title">Word Bomb</span>
-              <span class="game-desc">A bigram appears. Every player needs one fresh word that contains it, before the clock burns down.</span>
-              <span class="game-meta"><span>3–8 players</span><span>Online pool 200</span></span>
-            </button>
-
-            <button class="game-card" data-game="inkrush" type="button">
-              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 10a6 6 0 0 1-12 0c0-3.8 6-10 6-10z"/><path d="M9 13a3 3 0 0 0 3 3"/></svg></span>
-              <span class="game-num">08</span>
-              <span class="game-title">Ink Rush</span>
-              <span class="game-desc">The word says one colour; the ink says another. Tap the ink. Faster taps score more.</span>
-              <span class="game-meta"><span>3–8 players</span><span>Online pool 190</span></span>
-            </button>
-
             <button class="game-card" data-game="g2048" type="button">
               <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span>
-              <span class="game-num">09</span>
+              <span class="game-num">01</span>
               <span class="game-title">2048</span>
               <span class="game-desc">Swipe to merge equal tiles. A solo run with a fixed completion prize.</span>
               <span class="game-meta"><span>Solo</span><span>Offline pool 20</span></span>
@@ -263,10 +196,74 @@
 
             <button class="game-card" data-game="memory" type="button">
               <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="10" height="12" rx="1.5"/><rect x="11" y="3" width="10" height="12" rx="1.5"/></svg></span>
-              <span class="game-num">10</span>
+              <span class="game-num">02</span>
               <span class="game-title">Memory Match</span>
               <span class="game-desc">Flip cards, find every pair. Fewer moves and a quicker clock earn the prize.</span>
               <span class="game-meta"><span>Solo</span><span>Offline pool 20</span></span>
+            </button>
+
+            <button class="game-card" data-game="barricade" type="button">
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M12 3.5v17M3.5 12h17"/></svg></span>
+              <span class="game-num">03</span>
+              <span class="game-title">Barricade</span>
+              <span class="game-desc">Race your pawn across a nine-by-nine board. Spend walls to lengthen the other player's road.</span>
+              <span class="game-meta"><span>2 players</span><span>Online pool 140</span></span>
+            </button>
+
+            <button class="game-card" data-game="ttt" type="button">
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>
+              <span class="game-num">04</span>
+              <span class="game-title">Infinite Tic Tac Toe</span>
+              <span class="game-desc">Three marks each. Place a fourth and your oldest vanishes, so every line is borrowed.</span>
+              <span class="game-meta"><span>2 players</span><span>Online pool 110</span></span>
+            </button>
+
+            <button class="game-card" data-game="connect4" type="button">
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="6" r="2.2"/><circle cx="7" cy="12" r="2.2"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></svg></span>
+              <span class="game-num">05</span>
+              <span class="game-title">Connect 4</span>
+              <span class="game-desc">Drop discs, build a line of four. The house AI plays minimax; humans play looser.</span>
+              <span class="game-meta"><span>2 players</span><span>Online pool 140</span></span>
+            </button>
+
+            <button class="game-card" data-game="reversi" type="button">
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+              <span class="game-num">06</span>
+              <span class="game-title">Reversi</span>
+              <span class="game-desc">Outflank and flip. Corners are worth more than they look, and forced passes are handled.</span>
+              <span class="game-meta"><span>2 players</span><span>Online pool 140</span></span>
+            </button>
+
+            <button class="game-card" data-game="island" type="button">
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18c3-2 6-2 9 0s6 2 9 0"/><path d="M12 18V9"/><path d="M12 9c-3-1-5-3-5-5 3 0 5 2 5 5zM12 9c3-1 5-3 5-5-3 0-5 2-5 5z"/></svg></span>
+              <span class="game-num">07</span>
+              <span class="game-title">Island</span>
+              <span class="game-desc">Whisper in private, then vote someone out. Ties skip the night; the dead decide the final two.</span>
+              <span class="game-meta"><span>3–10 players</span><span>Online pool 220</span></span>
+            </button>
+
+            <button class="game-card" data-game="trivia" type="button">
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4h11l-2.2 4L17 12H6"/></svg></span>
+              <span class="game-num">08</span>
+              <span class="game-title">Trivia Royale</span>
+              <span class="game-desc">The same question for everyone. Faster correct answers are worth more.</span>
+              <span class="game-meta"><span>3–12 players</span><span>Online pool 190</span></span>
+            </button>
+
+            <button class="game-card" data-game="wordbomb" type="button">
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M5 7h4M15 17h4M13 5h4M5 17h4"/></svg></span>
+              <span class="game-num">09</span>
+              <span class="game-title">Word Bomb</span>
+              <span class="game-desc">A bigram appears. Every player needs one fresh word that contains it, before the clock burns down.</span>
+              <span class="game-meta"><span>3–8 players</span><span>Online pool 200</span></span>
+            </button>
+
+            <button class="game-card" data-game="inkrush" type="button">
+              <span class="game-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 10a6 6 0 0 1-12 0c0-3.8 6-10 6-10z"/><path d="M9 13a3 3 0 0 0 3 3"/></svg></span>
+              <span class="game-num">10</span>
+              <span class="game-title">Ink Rush</span>
+              <span class="game-desc">The word says one colour; the ink says another. Tap the ink. Faster taps score more.</span>
+              <span class="game-meta"><span>3–8 players</span><span>Online pool 190</span></span>
             </button>
 
             <button class="game-card game-card-derby" data-game="derby" type="button">
